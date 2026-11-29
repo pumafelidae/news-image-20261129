@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Global Ledger — Sunday, 29 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #fbf5e8;
+    color: #16130c;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1024px; height: 1024px; padding: 10px 26px 8px; }
+
+  /* ---------- masthead ---------- */
+  .top-line {
+    display: flex; justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; letter-spacing: 2.4px;
+    text-transform: uppercase; color: #4a4436; padding-bottom: 6px;
+    border-bottom: 2px solid #16130c;
+  }
+  h1.masthead {
+    font-size: 50px; line-height: 1.02; text-align: center; font-weight: 700;
+    letter-spacing: 6px; padding: 4px 0 2px; color: #100d07;
+  }
+  .tagline {
+    text-align: center; font-style: italic; font-size: 13.5px; color: #4a4436;
+    padding-bottom: 7px;
+  }
+  .gold-rule { height: 4px; background: #9a6b00; }
+  .thin-rule { height: 1px; background: #16130c; margin-top: 2px; }
+
+  /* ---------- numbers strip ---------- */
+  .numbers {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Arial, Helvetica, sans-serif; font-size: 10.5px;
+    border-bottom: 2px solid #16130c; padding: 4px 2px; margin-bottom: 8px;
+    color: #241f14;
+  }
+  .numbers b { font-size: 11.5px; }
+  .numbers .up { color: #1c6b32; }
+  .numbers .down { color: #8f1d1d; }
+  .numbers .lbl { font-size: 8.5px; letter-spacing: 1.6px; color: #9a6b00; font-weight: 700; }
+  .numbers .datelbl { font-size: 8px; letter-spacing: 1px; color: #4a4436; }
+
+  /* ---------- heroes ---------- */
+  .heroes { display: flex; gap: 16px; }
+  .hero {
+    flex: 1; border-right: 2px solid #d8cba6; padding-right: 16px;
+    display: flex; flex-direction: column;
+  }
+  .hero:last-child { border-right: none; padding-right: 0; }
+  .hero .art { width: 100%; height: 120px; display: block; border: 1px solid #16130c; }
+  .hero .kick {
+    font-family: Arial, Helvetica, sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 1.8px; color: #8f1d1d; text-transform: uppercase; margin-top: 6px;
+  }
+  .hero h2 {
+    font-size: 17px; line-height: 1.16; font-weight: 700; margin: 3px 0 4px; color: #100d07;
+  }
+  .hero p { font-size: 10px; line-height: 1.4; color: #241f14; text-align: justify; }
+
+  /* ---------- section head ---------- */
+  .section-head {
+    display: flex; align-items: center; gap: 10px; margin: 6px 0 4px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 2.6px; color: #100d07; text-transform: uppercase;
+  }
+  .section-head::before, .section-head::after {
+    content: ""; flex: 1; height: 2px; background: #16130c;
+  }
+
+  /* ---------- cards ---------- */
+  .cards { display: flex; gap: 16px; }
+  .col { flex: 1; display: flex; flex-direction: column; }
+  .card { padding: 4px 0 3px; border-top: 1px solid #d8cba6; }
+  .card:first-child { border-top: none; padding-top: 0; }
+  .card .eyebrow {
+    font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700;
+    letter-spacing: 1.8px; color: #9a6b00; text-transform: uppercase;
+  }
+  .card h3 { font-size: 13px; line-height: 1.2; font-weight: 700; margin: 1px 0 2px; color: #100d07; }
+  .card p { font-size: 10px; line-height: 1.32; color: #241f14; }
+
+  /* ---------- bottom band ---------- */
+  .bottom {
+    display: flex; gap: 18px; margin-top: 7px; padding-top: 7px;
+    border-top: 3px solid #16130c;
+  }
+  .map-box { width: 340px; flex: none; }
+  .map-box h3, .also h3 {
+    font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; color: #100d07;
+  }
+  .map-wrap { position: relative; width: 340px; height: 181px; }
+  .map-wrap img { width: 340px; height: 181px; display: block; border: 1px solid #16130c; }
+  .pin {
+    position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+    border-radius: 50%; background: #8f1d1d; color: #fff;
+    font-family: Arial, Helvetica, sans-serif; font-size: 6.5px; font-weight: 700;
+    line-height: 10px; text-align: center; border: 1px solid #fff;
+  }
+  .pin-key { font-size: 8.5px; line-height: 1.45; color: #4a4436; margin-top: 4px; }
+  .pin-key b { color: #8f1d1d; }
+
+  .also { flex: 1; }
+  .also ol {
+    list-style: none; column-count: 2; column-gap: 18px;
+  }
+  .also li {
+    font-size: 9px; line-height: 1.24; color: #241f14; margin-bottom: 2px;
+    break-inside: avoid;
+  }
+  .also li b { color: #8f1d1d; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 5px; padding-top: 4px; border-top: 2px solid #16130c;
+    display: flex; justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif; font-size: 9px; letter-spacing: 1px;
+    color: #4a4436; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-line">
+    <span>Est. MMXXVI &mdash; Independent</span>
+    <span>Sunday, 29 November 2026</span>
+    <span>Vol. I &mdash; No. 2</span>
+  </div>
+  <h1 class="masthead">THE GLOBAL LEDGER</h1>
+  <div class="tagline">The world&rsquo;s news, verified &mdash; one day, one page.</div>
+  <div class="gold-rule"></div>
+  <div class="thin-rule"></div>
+
+  <div class="numbers">
+    <span class="lbl">BY THE NUMBERS</span>
+    <span>S&amp;P 500 <b>7,297.49</b> <span class="up">&#9650;1.6%</span> <span class="datelbl">FRI</span></span>
+    <span>Nasdaq <b>24,129.50</b> <span class="up">&#9650;2.3%</span> <span class="datelbl">FRI</span></span>
+    <span>Dow <b>50,774.94</b> <span class="up">&#9650;1.2%</span> <span class="datelbl">FRI</span></span>
+    <span>Gold <b>$3,668</b> <span class="up">&#9650;2.9%</span> <span class="datelbl">FRI</span></span>
+    <span>Brent <b>$95.44</b> <span class="down">&#9660;1.2%</span> <span class="datelbl">FRI</span></span>
+    <span>Bitcoin <b>$59,378</b> <span class="down">&#9660;1.4%</span> <span class="datelbl">SUN 09:19 WIB</span></span>
+    <span>Ethereum <b>$1,646</b> <span class="down">&#9660;0.9%</span> <span class="datelbl">SUN</span></span>
+    <span>US 10-yr <b>4.94%</b> <span class="datelbl">FRI</span></span>
+  </div>
+
+  <section class="heroes">
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="esWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6e3b8"/><stop offset="1" stop-color="#e3c98f"/>
+          </linearGradient>
+          <linearGradient id="esCurtain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a02626"/><stop offset="1" stop-color="#5f1212"/>
+          </linearGradient>
+          <linearGradient id="esFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b08d57"/><stop offset="1" stop-color="#7d5f36"/>
+          </linearGradient>
+          <linearGradient id="esSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bcd9ef"/><stop offset="1" stop-color="#f2e2b0"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="108" fill="url(#esWall)"/>
+        <rect y="108" width="300" height="42" fill="url(#esFloor)"/>
+        <path d="M0 108 H300" stroke="#6b4e2c" stroke-width="2"/>
+        <g>
+          <rect x="206" y="12" width="80" height="56" fill="#5a4026"/>
+          <rect x="210" y="16" width="72" height="48" fill="url(#esSky)"/>
+          <path d="M246 16 V64 M210 40 H282" stroke="#5a4026" stroke-width="2"/>
+          <circle cx="266" cy="28" r="8" fill="#f2c94c"/>
+        </g>
+        <g>
+          <rect x="14" y="14" width="58" height="7" fill="#aa151b"/>
+          <rect x="14" y="21" width="58" height="12" fill="#f1bf00"/>
+          <rect x="14" y="33" width="58" height="7" fill="#aa151b"/>
+          <circle cx="24" cy="27" r="4" fill="#7a5a34"/>
+          <path d="M14 14 V46" stroke="#5a4026" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="96" y="28" width="108" height="8" fill="#5a4026"/>
+          <rect x="96" y="28" width="7" height="80" fill="#5a4026"/>
+          <rect x="197" y="28" width="7" height="80" fill="#5a4026"/>
+          <path d="M103 36 L103 100 Q118 88 118 36 Z" fill="url(#esCurtain)"/>
+          <path d="M197 36 L197 100 Q182 88 182 36 Z" fill="url(#esCurtain)"/>
+          <path d="M103 36 Q110 68 103 100 M118 36 Q112 68 118 100 M197 36 Q190 68 197 100 M182 36 Q188 68 182 100" fill="none" stroke="#4a0e0e" stroke-width="1" opacity=".55"/>
+          <rect x="126" y="88" width="48" height="20" fill="#7a5a34"/>
+          <rect x="126" y="88" width="48" height="4" fill="#5a4026"/>
+          <rect x="143" y="86" width="14" height="3" fill="#2a1c0e"/>
+          <g transform="rotate(-8 150 62)">
+            <rect x="144" y="50" width="13" height="20" fill="#fdfbf4" stroke="#c9bfa5"/>
+            <path d="M146 63 L149 66 L154 59" fill="none" stroke="#1e6b34" stroke-width="2"/>
+          </g>
+        </g>
+        <g>
+          <circle cx="222" cy="86" r="8" fill="#e8b98a"/>
+          <path d="M222 78 a8 8 0 0 1 6 3 l-2 -5 a8 8 0 0 0 -10 2 Z" fill="#3a3a3a"/>
+          <path d="M210 132 Q212 100 222 96 Q232 100 234 132 Z" fill="#1f4e79"/>
+          <path d="M222 96 L232 112" stroke="#1f4e79" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+          <circle cx="34" cy="118" r="9" fill="#d9a06f"/>
+          <path d="M18 150 Q20 124 34 122 Q48 124 50 150 Z" fill="#1f3a5f"/>
+          <circle cx="62" cy="112" r="9" fill="#e8b98a"/>
+          <path d="M46 150 Q48 118 62 116 Q76 118 78 150 Z" fill="#2e7d6b"/>
+          <circle cx="90" cy="120" r="9" fill="#c98d5f"/>
+          <path d="M74 150 Q76 126 90 124 Q104 126 106 150 Z" fill="#6b2f3a"/>
+        </g>
+        <rect y="132" width="300" height="18" fill="#16130c" opacity=".94"/>
+        <text x="10" y="144" font-family="Arial" font-size="8" fill="#e8b23a" letter-spacing="2">MADRID &mdash; POLLS OPEN 09:00 CET</text>
+      </svg>
+      <div class="kick">Spain &mdash; Election Day</div>
+      <h2>Spain votes today; far right eyes national power</h2>
+      <p>38,616,949 Spaniards vote today for all 350 Congress seats &mdash; 176 for a majority. PM Pedro S&aacute;nchez called the snap vote on 5 October after parliament rejected his housing decrees. A S&aacute;nchez defeat could put Vox in national government for the first time since Franco&rsquo;s death in 1975. Polls close at 20:00 CET.</p>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="akSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#141c38"/><stop offset=".55" stop-color="#3a4a7a"/><stop offset="1" stop-color="#e07840"/>
+          </linearGradient>
+          <radialGradient id="akSun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="300" height="150" fill="url(#akSky)"/>
+        <circle cx="150" cy="92" r="34" fill="url(#akSun)"/>
+        <g fill="#fff">
+          <circle cx="22" cy="14" r="1.4"/><circle cx="58" cy="26" r="1.1"/><circle cx="96" cy="10" r="1.4"/>
+          <circle cx="140" cy="22" r="1"/><circle cx="188" cy="12" r="1.4"/><circle cx="232" cy="24" r="1.1"/>
+          <circle cx="272" cy="12" r="1.3"/><circle cx="40" cy="38" r="1"/><circle cx="258" cy="40" r="1"/>
+        </g>
+        <path d="M0 96 L34 62 L62 88 L96 58 L128 90 L162 64 L196 92 L232 60 L264 88 L300 70 V150 H0 Z" fill="#5a6b8c"/>
+        <path d="M34 62 L48 74 L38 74 L30 70 Z M96 58 L110 72 L100 72 L90 68 Z M162 64 L176 78 L166 78 L156 72 Z M232 60 L246 74 L236 74 L226 70 Z" fill="#f4f6fa"/>
+        <path d="M0 112 L40 82 L78 108 L118 80 L158 110 L198 84 L238 110 L272 86 L300 104 V150 H0 Z" fill="#3c4c6e"/>
+        <path d="M40 82 L54 96 L44 96 L34 92 Z M118 80 L132 94 L122 94 L112 90 Z M198 84 L212 98 L202 98 L192 94 Z M272 86 L284 98 L276 98 L266 94 Z" fill="#e8ecf4"/>
+        <path d="M0 150 V128 L52 108 L104 126 L156 112 L210 128 L258 114 L300 126 V150 Z" fill="#232f4d"/>
+        <g fill="#1e3a24">
+          <path d="M18 150 L26 122 L34 150 Z"/><path d="M266 150 L274 124 L282 150 Z"/>
+          <path d="M284 150 L290 130 L296 150 Z"/><path d="M6 150 L12 132 L18 150 Z"/>
+        </g>
+        <g>
+          <circle cx="126" cy="102" r="8" fill="#e8b98a"/>
+          <path d="M118 102 a8 8 0 0 1 14 -3 l-3 -4 a8 8 0 0 0 -11 4 Z" fill="#d8c9a0"/>
+          <path d="M110 124 Q112 110 126 108 Q140 110 142 124 Z" fill="#1a1a22"/>
+          <path d="M126 110 L129 118 L126 124 L123 118 Z" fill="#8f1d1d"/>
+          <circle cx="174" cy="102" r="8" fill="#d9a06f"/>
+          <path d="M166 102 a8 8 0 0 1 14 -3 l-3 -4 a8 8 0 0 0 -11 4 Z" fill="#8a8a8a"/>
+          <path d="M158 124 Q160 110 174 108 Q188 110 190 124 Z" fill="#20242e"/>
+          <path d="M174 110 L177 118 L174 124 L171 118 Z" fill="#1f3a5f"/>
+        </g>
+        <rect x="96" y="122" width="108" height="6" fill="#4a3220"/>
+        <rect x="102" y="128" width="5" height="22" fill="#33220f"/>
+        <rect x="193" y="128" width="5" height="22" fill="#33220f"/>
+        <g>
+          <rect x="104" y="112" width="22" height="10" fill="#fff" stroke="#8a8d90"/>
+          <path d="M104 114 H126 M104 116.5 H126 M104 119 H126" stroke="#aa151b" stroke-width="1"/>
+          <rect x="104" y="112" width="9" height="5" fill="#1f3a5f"/>
+          <rect x="174" y="112" width="22" height="10" fill="#fff" stroke="#8a8d90"/>
+          <rect x="174" y="115.3" width="22" height="3.4" fill="#1f4e9c"/>
+          <rect x="174" y="118.7" width="22" height="3.3" fill="#aa151b"/>
+        </g>
+        <rect x="138" y="117" width="24" height="5" fill="#fdfbf4" stroke="#c9bfa5"/>
+        <rect y="132" width="300" height="18" fill="#16130c" opacity=".94"/>
+        <text x="10" y="144" font-family="Arial" font-size="8" fill="#e8b23a" letter-spacing="2">ANCHORAGE &mdash; 11:30 LOCAL</text>
+      </svg>
+      <div class="kick">Alaska &mdash; Summit</div>
+      <h2>Trump meets Putin in Anchorage in Ukraine ceasefire bid</h2>
+      <p>Donald Trump and Vladimir Putin meet in Anchorage at 11:30 a.m. local time (03:30 WIB Monday) &mdash; their second meeting there after August 2025 ended without a deal. Trump told European leaders his goal is &ldquo;to obtain a ceasefire&rdquo;, warning Russia of &ldquo;very severe consequences&rdquo; if it refuses to end the war.</p>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rySky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070d1f"/><stop offset="1" stop-color="#1b2a52"/>
+          </linearGradient>
+          <radialGradient id="ryBurst" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff8dc"/><stop offset=".35" stop-color="#ffd970"/><stop offset="1" stop-color="#ffd970" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ryBeam" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="150" fill="url(#rySky)"/>
+        <g fill="#fff">
+          <circle cx="18" cy="12" r="1.2"/><circle cx="48" cy="26" r="1"/><circle cx="86" cy="10" r="1.3"/>
+          <circle cx="120" cy="20" r="1"/><circle cx="196" cy="14" r="1.2"/><circle cx="228" cy="28" r="1"/>
+          <circle cx="262" cy="10" r="1.3"/><circle cx="288" cy="34" r="1"/><circle cx="66" cy="38" r="1"/>
+        </g>
+        <path d="M30 150 L96 84 L150 96 L214 88 L268 100 L300 92 V150 Z" fill="url(#ryBeam)" opacity=".5"/>
+        <path d="M8 112 Q64 66 132 50" fill="none" stroke="#f5c542" stroke-width="5" opacity=".25"/>
+        <path d="M8 112 Q64 66 132 50" fill="none" stroke="#ffe9a0" stroke-width="2"/>
+        <path d="M292 18 Q236 26 164 42" fill="none" stroke="#f5c542" stroke-width="5" opacity=".25"/>
+        <path d="M292 18 Q236 26 164 42" fill="none" stroke="#ffe9a0" stroke-width="2"/>
+        <circle cx="8" cy="112" r="3" fill="#fff2b0"/>
+        <circle cx="292" cy="18" r="3" fill="#fff2b0"/>
+        <circle cx="148" cy="46" r="22" fill="url(#ryBurst)"/>
+        <g stroke="#ffe9a0" stroke-width="2" stroke-linecap="round">
+          <path d="M148 16 V30"/><path d="M148 62 V76"/><path d="M118 46 H132"/><path d="M164 46 H178"/>
+          <path d="M127 25 L137 35"/><path d="M159 57 L169 67"/><path d="M169 25 L159 35"/><path d="M137 57 L127 67"/>
+        </g>
+        <circle cx="148" cy="46" r="4" fill="#fff"/>
+        <g fill="#0b1226">
+          <rect x="0" y="104" width="26" height="46"/>
+          <rect x="30" y="92" width="22" height="58"/>
+          <rect x="56" y="110" width="18" height="40"/>
+          <rect x="78" y="98" width="24" height="52"/>
+          <rect x="106" y="112" width="18" height="38"/>
+          <rect x="186" y="108" width="20" height="42"/>
+          <rect x="210" y="94" width="24" height="56"/>
+          <rect x="238" y="108" width="18" height="42"/>
+          <rect x="260" y="96" width="22" height="54"/>
+          <rect x="286" y="112" width="14" height="38"/>
+        </g>
+        <g fill="#0b1226">
+          <rect x="126" y="40" width="10" height="110"/>
+          <rect x="140" y="40" width="10" height="110"/>
+          <rect x="126" y="34" width="24" height="10"/>
+          <path d="M126 44 Q138 78 150 44 Q138 78 126 44" fill="#070d1f"/>
+          <rect x="164" y="62" width="16" height="88"/>
+          <circle cx="172" cy="54" r="7" fill="#f5c542" stroke="#0b1226" stroke-width="1"/>
+        </g>
+        <g fill="#f5c542">
+          <rect x="34" y="98" width="3" height="3"/><rect x="40" y="108" width="3" height="3"/>
+          <rect x="84" y="104" width="3" height="3"/><rect x="90" y="116" width="3" height="3"/>
+          <rect x="216" y="100" width="3" height="3"/><rect x="222" y="112" width="3" height="3"/>
+          <rect x="264" y="102" width="3" height="3"/><rect x="270" y="114" width="3" height="3"/>
+          <rect x="132" y="52" width="3" height="3"/><rect x="144" y="48" width="3" height="3"/>
+        </g>
+        <ellipse cx="150" cy="148" rx="150" ry="8" fill="#f5c542" opacity=".12"/>
+        <rect y="132" width="300" height="18" fill="#16130c" opacity=".94"/>
+        <text x="10" y="144" font-family="Arial" font-size="8" fill="#e8b23a" letter-spacing="2">RIYADH &mdash; INTERCEPTED 00:08 UTC</text>
+      </svg>
+      <div class="kick">Middle East &mdash; Lead</div>
+      <h2>Riyadh missile intercepted overnight; coalition hits launcher</h2>
+      <p>The Saudi-led coalition said air defences intercepted a third Houthi ballistic missile aimed at Riyadh, announced at 00:08 UTC on Sunday (07:08 WIB). Two more missiles aimed at the Eastern Province were intercepted the previous evening. Coalition forces destroyed a missile launcher in Saada used &ldquo;in their attack on Jazan today&rdquo;.</p>
+    </article>
+  </section>
+
+  <div class="section-head">The Day in Brief</div>
+
+  <section class="cards">
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Israel</div>
+        <h3>Netanyahu and Eisenkot meet today in Herzliya</h3>
+        <p>Caretaker PM Benjamin Netanyahu and Gadi Eisenkot meet at 10:00 (15:00 WIB) at the Dan Accadia Hotel for coalition talks. Eisenkot, mandated on 8 Nov, has until 6 Dec to form a government.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Energy</div>
+        <h3>OPEC+ meets today to set the 2027 oil framework</h3>
+        <p>The 42nd OPEC and non-OPEC ministerial meeting starts at 13:00 GMT (20:00 WIB). Producers have agreed in principle to hold targets into Q1 2027; Iraq disputes its 4.9m b/d figure.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Europe</div>
+        <h3>Euro 7 takes effect today for new car approvals</h3>
+        <p>From today, new car and van types need EU approval under Euro 7, capping brake dust and setting EV battery floors of 80% at five years and 72% at eight years.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Ukraine</div>
+        <h3>Scheduled power outages in force across Ukraine</h3>
+        <p>Hourly outage schedules apply today for all consumers in Groups 1&ndash;3 after Russian attacks on the power system, with emergency cuts in Zaporizhzhia and Dnipropetrovsk.</p>
+      </article>
+    </div>
+
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Australia</div>
+        <h3>Bondi Beach hero receives top bravery award</h3>
+        <p>Ahmed Al-Ahmed, who wrestled a rifle from an attacker in the December 2025 Bondi Beach shooting, received the Cross of Valour on Sunday &mdash; only the sixth for civilian bravery.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Space</div>
+        <h3>NASA and SpaceX to launch Cygnus XL to the ISS</h3>
+        <p>A Falcon 9 is targeted to lift the Cygnus XL &mdash; named S.S. James &ldquo;Jim&rdquo; Lovell &mdash; from Cape Canaveral at 10:47 a.m. EST (22:47 WIB) with about 11,000 lbs of supplies.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">California</div>
+        <h3>Magnitude 5.0 quake rattles Los Angeles</h3>
+        <p>A magnitude 5.0 quake struck off Manhattan Beach at 00:30 WIB, then a 4.5 aftershock; 15.84 million people felt it &mdash; the biggest near the city since 2014.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Indonesia</div>
+        <h3>Magnitude 5.4 quake swarm off Tobelo</h3>
+        <p>A magnitude 5.4 quake struck 170 km north-west of Tobelo at 01:30 UTC (10:30 WIT), depth 35 km; a 4.5 quake hit the same area 26 minutes earlier. No tsunami warning.</p>
+      </article>
+    </div>
+
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Cricket</div>
+        <h3>Jurel&rsquo;s 88 lifts India to 246; NZ lead by 110</h3>
+        <p>India were all out for 246 on day three of the second Test at Hagley Oval, trailing New Zealand&rsquo;s 356 by 110. Dhruv Jurel made 88; India must win to stay in contention.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Tennis</div>
+        <h3>Davis Cup final: Italy v Spain in Bologna</h3>
+        <p>Holders Italy face Spain at 15:00 CET (21:00 WIB) at BolognaFiere Arena, a rematch of the 2025 final. Italy chase a fourth straight title; Spain seek their first since 2019.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Rugby</div>
+        <h3>Nations final: France v South Africa</h3>
+        <p>France face South Africa in the inaugural Nations Championship final at Twickenham, kick-off 16:40 GMT (23:40 WIB). South Africa are back-to-back world champions.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Markets</div>
+        <h3>Bitcoin slips under $60,000 as rout grinds on</h3>
+        <p>Bitcoin traded at $59,378 at 09:19 WIB on Sunday, down 1.42% on the day and about 23.5% in November from its $77,521 open. Ethereum was near $1,646.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="map-box">
+      <h3>The World in One Day</h3>
+      <div class="map-wrap">
+        <img src="map.svg" alt="World map, equirectangular projection">
+        <span class="pin" style="left:48.97%;top:35.07%">1</span>
+        <span class="pin" style="left:8.36%;top:24.20%">2</span>
+        <span class="pin" style="left:62.97%;top:43.29%">3</span>
+        <span class="pin" style="left:59.67%;top:39.39%">4</span>
+        <span class="pin" style="left:54.55%;top:31.00%">5</span>
+        <span class="pin" style="left:27.61%;top:41.36%">6</span>
+        <span class="pin" style="left:17.16%;top:38.41%">7</span>
+        <span class="pin" style="left:85.56%;top:55.30%">8</span>
+        <span class="pin" style="left:97.96%;top:78.97%">9</span>
+        <span class="pin" style="left:53.15%;top:32.95%">10</span>
+        <span class="pin" style="left:92.00%;top:73.92%">11</span>
+        <span class="pin" style="left:58.48%;top:29.83%">12</span>
+      </div>
+      <div class="pin-key"><b>1</b> Madrid &middot; <b>2</b> Anchorage &middot; <b>3</b> Riyadh &middot; <b>4</b> Herzliya &middot; <b>5</b> Vienna &middot; <b>6</b> Cape Canaveral &middot; <b>7</b> Los Angeles &middot; <b>8</b> Tobelo &middot; <b>9</b> Christchurch &middot; <b>10</b> Bologna &middot; <b>11</b> Sydney &middot; <b>12</b> Kyiv</div>
+    </div>
+
+    <div class="also">
+      <h3>Also in the News</h3>
+      <ol>
+        <li><b>SPAIN</b> &mdash; Final pre-blackout polls point to a PP&ndash;Vox majority: GAD3/ABC gives PP 131 + Vox 63 = 194 seats, above the 176 majority.</li>
+        <li><b>SPAIN</b> &mdash; 163,355 &ldquo;grandchildren&rsquo;s law&rdquo; voters barred today: the Supreme Court suspended their voting rights; their envelopes stay sealed.</li>
+        <li><b>SPAIN</b> &mdash; 61,033 polling stations in 22,493 venues; 100,727 security staff mobilised; 1,012,033 postal votes admitted.</li>
+        <li><b>ISRAEL</b> &mdash; Eisenkot has until 6 Dec to form a government and has vowed to present one as early as next week; deals signed with two parties.</li>
+        <li><b>USA</b> &mdash; Air Force cloud breach was a &ldquo;minor nuisance&rdquo;, AP source says: no mission-critical or classified systems hit.</li>
+        <li><b>HORMUZ</b> &mdash; Iran says a tanker caught fire after hitting a naval mine east of the Strait of Hormuz early Sunday; the strait stays closed.</li>
+        <li><b>FOOTBALL</b> &mdash; Merseyside derby: Everton host Liverpool at Hill Dickinson Stadium, 12:00 GMT (19:00 WIB), first of six games today.</li>
+        <li><b>FOOTBALL</b> &mdash; Leaders Arsenal host Manchester City, 16:30 GMT (23:30 WIB); Arsenal 28 pts, Man City 22 pts.</li>
+        <li><b>LA LIGA</b> &mdash; Valencia v Osasuna 20:00 WIB; Deportivo La Coru&ntilde;a v Barcelona 22:15 WIB.</li>
+        <li><b>SERIE A</b> &mdash; Udinese v Fiorentina 18:30 WIB; Sassuolo v Napoli 21:00 WIB.</li>
+        <li><b>BUNDESLIGA</b> &mdash; Freiburg v RB Leipzig 21:30 WIB; Hoffenheim v Augsburg 23:30 WIB.</li>
+        <li><b>LIGUE 1</b> &mdash; Auxerre v Marseille 21:00 WIB; Toulouse v Rennes 23:15 WIB.</li>
+        <li><b>F1</b> &mdash; Qatar GP under lights: Russell on pole (1:21.695), 0.128s ahead of Antonelli, Norris third; race starts 23:00 WIB.</li>
+        <li><b>NFL</b> &mdash; Week 12 slate: six games at 1:00 p.m. ET, then Patriots at Chargers, Seahawks at 49ers, Raiders at Browns (8:20 p.m. ET).</li>
+        <li><b>CRICKET</b> &mdash; England can seal the T20 series in Sydney today, 19:15 AEDT (15:15 WIB); England lead 2&ndash;1 after skittling Australia for 108.</li>
+        <li><b>CRICKET</b> &mdash; Rising Stars Asia Cup final: Pakistan A v Sri Lanka A, 13:00 Doha time (17:00 WIB) at West End Park, Doha.</li>
+        <li><b>FOOTBALL</b> &mdash; Ipswich held Aston Villa 2&ndash;2: Emersonn and L. Davis for Ipswich, Alysson and J. Gomes for Villa. (Sat 17:30 GMT; 00:30 WIB Sun.)</li>
+        <li><b>RUGBY</b> &mdash; Scotland v Argentina, 7th-place playoff, 13:10 GMT (20:10 WIB) at Twickenham, before the final.</li>
+        <li><b>OPEC+</b> &mdash; Rystad projects a ~5m b/d global oil surplus in 2027; Iraq disputes its capacity figure, Kazakhstan seeks a higher baseline.</li>
+        <li><b>CRYPTO</b> &mdash; World Liberty posted on X on Sunday (03:09 WIB) defending its Dolomite loan; the WLFI crash itself was Friday&ndash;Saturday.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span>All stories verified against primary sources for Sunday 29 November 2026</span>
+    <span>The Global Ledger &mdash; Page 1</span>
+  </footer>
+
+</div>
+</body>
+</html>
